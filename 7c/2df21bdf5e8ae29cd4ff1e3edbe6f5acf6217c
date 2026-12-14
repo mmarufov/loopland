@@ -1,0 +1,67 @@
+.gitignore
+  s_d58edc382e3df5::t_0a5af3a7133b66 1-9
+README.md
+  s_d58edc382e3df5::t_9a79232a4e3964 1-33
+index.html
+  s_d58edc382e3df5::t_4e5cd3e949e441 1-20
+package-lock.json
+  s_d58edc382e3df5::t_031cd04278e13b 1-1336
+package.json
+  s_d58edc382e3df5::t_7510991f25d426 1-26
+public/loop.svg
+  s_d58edc382e3df5::t_cc9236810c568e 1-8
+scripts/demo.mjs
+  s_d58edc382e3df5::t_3713b2ad826685 1-81
+scripts/recording.mjs
+  s_d58edc382e3df5::t_de11147214e952 1-78
+scripts/score.mjs
+  s_d58edc382e3df5::t_60ef06a3d9e984 1-388
+scripts/standalone.mjs
+  s_d58edc382e3df5::t_d55ca0ad8dc759 1-29
+scripts/test.mjs
+  s_d58edc382e3df5::t_526b958eb0255a 1-178
+src/audio.ts
+  s_d58edc382e3df5::t_a0fcd2e0421280 1-60
+src/export.ts
+  s_d58edc382e3df5::t_43b332875771e3 1-43
+src/garden.ts
+  s_d58edc382e3df5::t_40a4ecb12f6ffe 1-132
+src/interface.ts
+  s_d58edc382e3df5::t_bfee9500f753c7 1-87
+src/island.ts
+  s_d58edc382e3df5::t_91bbe47cc0768a 1-288
+src/kiosks.ts
+  s_d58edc382e3df5::t_0038132cc39413 1-93
+src/main.ts
+  s_d58edc382e3df5::t_3ff8babf2f53dd 1-406
+src/model.ts
+  s_d58edc382e3df5::t_0a53d8f769ba7c 1-69
+src/park.ts
+  s_d58edc382e3df5::t_96320367a65628 1-158
+src/routes.ts
+  s_d58edc382e3df5::t_a256db79a12f4f 1-33
+src/style.css
+  s_d58edc382e3df5::t_f62bea2723d5a4 1-484
+src/track.ts
+  s_d58edc382e3df5::t_23212e2fb4c997 1-238
+src/train.ts
+  s_d58edc382e3df5::t_5389ffa45d03eb 1-157
+tsconfig.json
+  s_d58edc382e3df5::t_c98cc453bcd6dc 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7c2df21bdf5e8ae29cd4ff1e3edbe6f5acf6217c",
+  "prompts": {},
+  "sessions": {
+    "s_d58edc382e3df5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2608d-647c-72e2-9398-86026ffaf4f8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Muhammadjon Marufov <marufov254@gmail.com>"
+    }
+  }
+}
