@@ -1,0 +1,484 @@
+@font-face {
+  font-family: Nunito;
+  src: url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 1000;
+}
+:root {
+  font-family: Nunito, system-ui, sans-serif;
+  --navy: #122f4a;
+  --cream: #fffdf6;
+  --red: #ff4925;
+  --edge: clamp(20px, 2.8vw, 52px);
+  --bottom: max(4.3vh, env(safe-area-inset-bottom), 22px);
+  --shadow: 0 3px 0 #15304a18, 0 8px 22px #04466126;
+  color: var(--navy);
+  background: #68dedf;
+  user-select: none;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+}
+canvas,
+main {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+button,
+input {
+  font: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+button {
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: -0.035em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 30px;
+  cursor: pointer;
+  min-width: 44px;
+  height: 44px;
+  transition:
+    background-color 0.17s,
+    scale 0.17s;
+}
+button:focus-visible {
+  outline: 3px solid #287eff;
+  outline-offset: 2px;
+}
+button svg {
+  pointer-events: none;
+  flex: none;
+}
+button:active {
+  scale: 0.94;
+}
+button:disabled {
+  cursor: progress;
+}
+header {
+  position: absolute;
+  top: max(env(safe-area-inset-top), clamp(20px, 3.6vh, 48px));
+  inset-inline: var(--edge);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  letter-spacing: -2.3px;
+  font-weight: 1000;
+  transform: rotate(-4deg) skew(-9deg);
+  font-size: 35px;
+  line-height: 1;
+  color: #132f4c;
+  -webkit-text-stroke: 6px var(--cream);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 3px 0 #09375833);
+}
+.brand img {
+  width: 57px;
+  height: 44px;
+  transform: rotate(2deg);
+}
+nav {
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+nav button,
+.tray,
+aside,
+#telemetry {
+  background: var(--cream);
+  box-shadow: var(--shadow);
+}
+nav button {
+  font-size: 15px;
+  height: 46px;
+  min-width: 46px;
+}
+#share {
+  flex-direction: row-reverse;
+  padding: 0 18px;
+  gap: 7px;
+  background: var(--navy);
+  color: white;
+}
+#share svg {
+  width: 18px;
+}
+.tray,
+aside,
+#telemetry,
+#toast {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  border-radius: 36px;
+  gap: 7px;
+}
+.tray {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: var(--bottom);
+  padding: 10px 12px;
+  height: 78px;
+  white-space: nowrap;
+}
+aside {
+  bottom: var(--bottom);
+  left: var(--edge);
+  padding: 6px;
+  flex-direction: column;
+  gap: 0;
+}
+aside button {
+  height: 39px;
+  min-width: 39px;
+}
+aside svg {
+  width: 20px;
+}
+.tray i {
+  width: 1.5px;
+  height: 30px;
+  background: #16294121;
+  margin-inline: 7px;
+}
+.presets {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.presets button {
+  height: 46px;
+  min-width: 46px;
+}
+.presets svg {
+  width: 25px;
+  height: 25px;
+}
+.presets [aria-pressed='true'] {
+  color: #ed451c;
+  background: #ffe4d6;
+}
+#draw,
+#view {
+  padding: 0 13px;
+}
+#draw span {
+  margin-left: -5px;
+}
+.red {
+  padding: 0 26px;
+  height: 50px;
+  background: var(--red);
+  color: white;
+  box-shadow: 0 4px 0 #cd3015;
+  transform: translateY(-2px);
+  font-size: 18px;
+}
+.red:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #cd3015;
+}
+#ink,
+#riding,
+#drawing,
+#telemetry,
+[hidden] {
+  display: none !important;
+}
+#ink {
+  cursor: crosshair;
+}
+body[data-mode='draw'] #ink {
+  display: block !important;
+}
+body[data-mode='draw'] #drawing,
+body[data-mode='ride'] #riding,
+body[data-mode='ride'] #telemetry {
+  display: flex !important;
+}
+body:not([data-mode='park']) :is(#toolbar, aside, #help, #share, #save),
+body[data-mode='ride'] .brand {
+  display: none;
+}
+body[data-mode='ride'] header {
+  justify-content: flex-end;
+}
+body[data-mode='ride'] #world {
+  cursor: default;
+}
+#drawing {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  padding-inline: 26px 14px;
+  height: 64px;
+}
+#drawing strong {
+  font-weight: 900;
+}
+#drawing svg,
+#cancel {
+  color: #ef4625;
+}
+#cancel {
+  font-size: 15px;
+  padding: 0 12px;
+}
+#speed {
+  font-variant-numeric: tabular-nums;
+  min-width: 52px;
+}
+#view {
+  width: 145px;
+}
+#telemetry {
+  left: var(--edge);
+  top: max(env(safe-area-inset-top), clamp(20px, 3.6vh, 48px));
+  font-size: 14px;
+  padding: 5px 20px;
+  gap: 5px;
+  font-weight: 800;
+}
+#velocity {
+  font-size: 27px;
+  letter-spacing: -1px;
+  font-weight: 950;
+  font-variant-numeric: tabular-nums;
+}
+#toast {
+  background: var(--navy);
+  font-weight: 800;
+  font-size: 15px;
+  color: white;
+  left: 50%;
+  top: 15%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  padding: 12px 20px;
+  white-space: nowrap;
+}
+#toast.visible {
+  opacity: 1;
+}
+dialog {
+  padding: 32px;
+  border: 0;
+  width: min(390px, 92vw);
+  border-radius: 30px;
+  background: var(--cream);
+  color: var(--navy);
+  box-shadow: var(--shadow);
+}
+dialog::backdrop {
+  background: #092e4c47;
+  backdrop-filter: blur(6px);
+}
+dialog h2 {
+  font-size: 28px;
+  margin: 0 0 16px;
+  font-weight: 1000;
+  letter-spacing: -0.05em;
+}
+dialog p {
+  line-height: 1.45;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+dialog button:first-child {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+.option,
+#url {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  width: 100%;
+  padding: 0 17px;
+  height: 52px;
+  border-radius: 17px;
+  background: #11325b0c;
+  margin-top: 9px;
+}
+.option small {
+  font-weight: 700;
+  opacity: 0.75;
+}
+#copy {
+  width: 100%;
+  margin-top: 18px;
+}
+#status:empty {
+  display: none;
+}
+@media (hover: hover) {
+  button:hover {
+    background-color: #e0f2ef;
+  }
+  #share:hover {
+    background: #21507b;
+  }
+  .red:hover {
+    background: #ff5f27;
+  }
+}
+@media (max-width: 740px) {
+  :root {
+    --edge: 15px;
+  }
+  header {
+    top: max(17px, env(safe-area-inset-top));
+  }
+  .brand {
+    font-size: 26px;
+    letter-spacing: -1.5px;
+    -webkit-text-stroke: 4px var(--cream);
+  }
+  .brand img {
+    width: 40px;
+  }
+  nav {
+    gap: 6px;
+  }
+  nav button {
+    min-width: 38px;
+    height: 38px;
+  }
+  nav svg {
+    width: 18px;
+  }
+  #share {
+    padding: 0;
+  }
+  #share span,
+  #draw span {
+    display: none;
+  }
+  aside {
+    flex-direction: row;
+    padding: 4px;
+    bottom: calc(var(--bottom) + 80px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  #toolbar {
+    gap: 3px;
+    padding: 7px 8px;
+    height: 63px;
+  }
+  .presets {
+    gap: 0;
+  }
+  .presets button {
+    min-width: 35px;
+    height: 35px;
+  }
+  .presets svg {
+    width: 21px;
+    height: 21px;
+  }
+  #draw,
+  #view {
+    padding: 0 5px;
+    font-size: 15px;
+    gap: 5px;
+  }
+  #draw svg {
+    width: 17px;
+  }
+  #ride,
+  #stop {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 16px;
+    gap: 4px;
+  }
+  #ride svg {
+    width: 14px;
+  }
+  .tray i {
+    margin: 0 4px;
+  }
+  #drawing {
+    height: 58px;
+    gap: 4px;
+    font-size: 14px;
+    padding-inline: 15px 9px;
+  }
+  #view {
+    width: 118px;
+  }
+  #riding {
+    gap: 2px;
+    padding: 7px;
+    height: 62px;
+  }
+  #telemetry {
+    top: 18px;
+    padding: 3px 14px;
+  }
+}
+@media (max-width: 360px) {
+  #toolbar,
+  #riding,
+  #drawing {
+    transform: translateX(-50%) scale(0.88);
+  }
+  #help {
+    display: none;
+  }
+}
+@media (max-height: 560px) {
+  header {
+    top: 11px;
+  }
+  .brand {
+    font-size: 25px;
+  }
+  .brand img {
+    width: 43px;
+  }
+  .tray {
+    transform: translateX(-50%) scale(0.8);
+    bottom: 10px;
+    transform-origin: bottom;
+  }
+  aside {
+    display: none;
+  }
+  nav button {
+    height: 36px;
+    min-width: 36px;
+  }
+}

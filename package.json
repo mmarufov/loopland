@@ -1,0 +1,26 @@
+{
+  "name": "loopland",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5188",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "standalone": "node scripts/standalone.mjs",
+    "demo": "node scripts/demo.mjs",
+    "test": "npm run standalone && node scripts/test.mjs",
+    "vertical": "node scripts/demo.mjs --portrait"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.0",
+    "@fontsource-variable/nunito": "^5.2.5",
+    "mediabunny": "1.66.7",
+    "three": "0.181.2"
+  },
+  "devDependencies": {
+    "@types/three": "0.181.0",
+    "playwright": "1.66.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.6"
+  }
+}
